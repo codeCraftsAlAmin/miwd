@@ -6,6 +6,7 @@ from fastapi_pagination import add_pagination  # noqa: F401
 from loguru import logger
 
 from .config.db import Base, engine
+from .routers import auth_router
 
 
 # manage application lifecycles gracefully (Startup and Shutdown events)
@@ -38,6 +39,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth_router.router)
 
 
 @app.get("/health")
