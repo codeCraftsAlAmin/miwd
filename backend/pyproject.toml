@@ -1,5 +1,5 @@
 [project]
-name = "backend"
+name = "miwd"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
@@ -12,6 +12,6 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "pyjwt>=2.15.1",
     "redis>=8.2.1",
-    "sqlalchemy>=2.1.10",
+    "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn>=0.58.0",
 ]
