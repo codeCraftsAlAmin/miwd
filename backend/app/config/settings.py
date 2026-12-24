@@ -19,6 +19,8 @@ class EnvVars(BaseSettings):
     MAX_OTP_ATTEMPTS: int = 5
     REFRESH_TOKEN_IDLE_DAYS: int = 7
     REFRESH_TOKEN_ABSOLUTE_DAYS: int = 30
+    FRONTEND_URL: str
+    BACKEND_URL: str
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

@@ -6,6 +6,7 @@ from fastapi_pagination import add_pagination  # noqa: F401
 from loguru import logger
 
 from .config.db import Base, engine
+from .config.settings import setting
 from .routers import auth_router
 
 
@@ -28,8 +29,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Ma'hadul Ilmi wad Da'wah", version="1.0.0", lifespan=lifespan)
 
 origins = [
-    "http://localhost:3000",  # frontend url
-    "http://127.0.0.1:8000",  # backend url
+    setting.FRONTEND_URL,  # frontend url
+    setting.BACKEND_URL,  # backend url
 ]
 
 app.add_middleware(
